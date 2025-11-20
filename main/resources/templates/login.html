@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro - Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="centered">
+    <div class="container">
+        <a href="/" class="back-link">← Volver al inicio</a>
+        <h2>Iniciar Sesión</h2>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+
+        <form action="/login" method="post">
+            <div class="form-group">
+                <label for="tipoUsuario">Tipo de Usuario</label>
+                <select id="tipoUsuario" name="tipoUsuario" required onchange="cambiarPlaceholder()">
+                    <option value="cliente">Cliente</option>
+                    <option value="admin">Administrador</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="identificador" id="labelIdentificador">Documento</label>
+                <input type="text" id="identificador" name="identificador" placeholder="Ingrese su documento" required>
+            </div>
+
+            <div class="form-group">
+                <label for="credential">Teléfono</label>
+                <input type="password" id="credential" name="credential" placeholder="Ingrese su teléfono" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+        </form>
+
+        <p class="info-box mt-20">
+            ¿No tienes cuenta? <a href="/registro">Regístrate aquí</a><br>
+            ¿No tienes cuenta? <a href="/registroAdmin">Regístrate como admin aquí</a>
+
+        </p>
+        
+
+        
+    </div>
+
+    <script>
+        function cambiarPlaceholder() {
+            const tipoUsuario = document.getElementById('tipoUsuario').value;
+            const identificador = document.getElementById('identificador');
+            const label = document.getElementById('labelIdentificador');
+
+            if (tipoUsuario === 'admin') {
+                label.textContent = 'Email';
+                identificador.placeholder = 'Ingrese su email';
+                identificador.type = 'email';
+            } else {
+                label.textContent = 'Documento';
+                identificador.placeholder = 'Ingrese su documento';
+                identificador.type = 'text';
+            }
+        }
+    </script>
+</body>
+
+</html>
